@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The King Effect</title>
+  <link rel="preload" as="image" href="assets/us-checkmate-logo.png?v=3">
+  <link rel="preload" as="image" href="assets/uk-checkmate-logo.png?v=3">
+  <link rel="preload" as="image" href="assets/ht-checkmate-logo.png?v=3">
+  <link rel="preload" as="image" href="assets/jm-checkmate-logo.png?v=3">
+  <style>
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("assets/Cinzel-subset.ttf?v=3") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --bg: #070707;
+  --gold: #BE9906;
+  --gold-soft: #AA8C3C;
+  --white: #f6f3ea;
+  --muted: #c4b894;
+  --panel: rgba(8, 8, 8, 0.82);
+  --line: rgba(190, 153, 6, 0.45);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: "Cinzel", "Times New Roman", Times, serif;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.world-map {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  pointer-events: none;
+  z-index: 0;
+}
+.world-map.gold { opacity: 0.38; }
+.world-map.color { opacity: 0.88; }
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.vignette.shop {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(7,7,7,0.15) 0%, rgba(7,7,7,0.55) 70%, rgba(7,7,7,0.82) 100%),
+    linear-gradient(180deg, rgba(7,7,7,0.55) 0%, rgba(7,7,7,0.2) 28%, rgba(7,7,7,0.2) 70%, rgba(7,7,7,0.7) 100%);
+}
+.vignette.landing {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(7,10,16,0.28) 0%, rgba(7,10,16,0.42) 55%, rgba(7,10,16,0.72) 100%),
+    linear-gradient(180deg, rgba(7,10,16,0.5) 0%, rgba(7,10,16,0.18) 30%, rgba(7,10,16,0.2) 65%, rgba(7,10,16,0.7) 100%);
+}
+.page {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.5rem 2.5rem;
+}
+header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  flex-wrap: wrap;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto 1.75rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.brand-logo {
+  display: block;
+  height: 56px;
+  width: auto;
+  flex-shrink: 0;
+}
+.wordmark {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3.4vw, 2.35rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1.15;
+}
+.wordmark span {
+  display: block;
+  margin-top: 0.35rem;
+  width: 3.2rem;
+  height: 2px;
+  background: var(--gold);
+}
+.chooser {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: min(100%, 16rem);
+}
+.chooser label {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.chooser select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(0,0,0,0.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23BE9906' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.9rem center;
+  color: var(--white);
+  border: 1px solid var(--gold);
+  border-radius: 0;
+  padding: 0.7rem 2.4rem 0.7rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.chooser select:focus {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+.chooser select option { background: #111; color: var(--white); }
+main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+}
+.card {
+  width: min(1120px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  padding: 1.25rem 1.25rem 1.5rem;
+  backdrop-filter: blur(8px);
+}
+.card img { display: block; width: 100%; height: auto; background: #0c0c0c; }
+.card-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  margin-top: 1.15rem;
+}
+.card h2 {
+  margin: 0 0 0.45rem;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.card .desc { margin: 0; max-width: 42rem; color: var(--muted); font-size: 0.95rem; letter-spacing: 0.02em; }
+.soon {
+  display: inline-block;
+  margin-left: auto;
+  align-self: center;
+  border: 1px solid var(--gold-soft);
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  padding: 0.45rem 0.8rem;
+  white-space: nowrap;
+}
+footer {
+  max-width: 1120px;
+  width: 100%;
+  margin: 1.75rem auto 0;
+  color: rgba(196, 184, 148, 0.45);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+/* Landing hero */
+.hero {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  background: rgba(7, 10, 16, 0.62);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  padding: 1.75rem 1.5rem 1.85rem;
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+.hero h1 {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(1.55rem, 4.2vw, 2.6rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1.2;
+}
+.hero .intro {
+  margin: 0.85rem auto 0;
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+  letter-spacing: 0.04em;
+}
+.hero .chooser {
+  margin: 1.35rem auto 0;
+  min-width: min(100%, 20rem);
+  text-align: left;
+}
+/* Full-viewport interlocking logo banner */
+.logo-row {
+  --n: 16;
+  --overlap: 0.34;
+  --w: calc(100vw / (var(--n) * (1 - var(--overlap)) + var(--overlap)));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  margin: 1.15rem 0 0;
+  margin-left: calc(50% - 50vw);
+  padding-right: calc(var(--w) * var(--overlap));
+  overflow: hidden;
+}
+.logo-row img {
+  display: block;
+  width: var(--w);
+  height: auto;
+  margin: 0;
+  margin-right: calc(var(--w) * var(--overlap) * -1);
+  flex-shrink: 0;
+}
+@media (max-width: 900px) {
+  .logo-row { --n: 12; }
+  .logo-row .hide-mid { display: none; }
+}
+@media (max-width: 600px) {
+  .logo-row { --n: 8; }
+  .logo-row .hide-mid, .logo-row .hide-sm { display: none; }
+  .brand-logo { height: 40px; }
+  .page { padding: 1.1rem 0.9rem 2rem; }
+  header { margin-bottom: 1.2rem; align-items: stretch; }
+  .chooser, .chooser select { width: 100%; }
+  .card { padding: 0.85rem 0.85rem 1.15rem; }
+  .soon { margin-left: 0; }
+  .hero { padding: 1.25rem 0.95rem 1.4rem; }
+}
+
+  </style>
+</head>
+<body>
+  <img class="world-map gold" src="assets/world-map.svg?v=3" alt="" aria-hidden="true">
+  <div class="vignette shop" aria-hidden="true"></div>
+  <div class="page">
+    <header>
+      <a class="brand" href="index.html">
+        <img class="brand-logo" id="brand-logo" src="assets/us-checkmate-logo.png?v=3" alt="Checkmate logo — United States" width="56" height="58">
+        <h1 class="wordmark">The King Effect<span></span></h1>
+      </a>
+      <div class="chooser">
+        <label for="country">Choose your country</label>
+        <select id="country">
+          <option value="us" selected>United States</option>
+          <option value="uk">United Kingdom</option>
+          <option value="ht">Haiti</option>
+          <option value="jm">Jamaica</option>
+        </select>
+      </div>
+    </header>
+    <main>
+      <article class="card" id="product">
+        <img id="product-image" src="assets/us-checkmate-bomber.jpg?v=3" alt="Checkmate Bomber — United States, front and back">
+        <div class="card-body">
+          <div>
+            <h2 id="product-name">Checkmate Bomber — United States (USA)</h2>
+            <p class="desc" id="product-desc">Full-length sleeves in a stylized United States flag, edged in gold, from the shoulder seam to the cuff.</p>
+          </div>
+          <span class="soon">Coming soon</span>
+        </div>
+      </article>
+    </main>
+    <footer>World map: Natural Earth 110m land, public domain. Projection: Miller cylindrical.</footer>
+  </div>
+  <script>
+    const PRODUCTS = {
+  "us": {
+    "src": "assets/us-checkmate-bomber.jpg?v=3",
+    "name": "Checkmate Bomber — United States (USA)",
+    "desc": "Full-length sleeves in a stylized United States flag, edged in gold, from the shoulder seam to the cuff.",
+    "alt": "Checkmate Bomber — United States, front and back",
+    "logo": "assets/us-checkmate-logo.png?v=3",
+    "logoAlt": "Checkmate logo — United States"
+  },
+  "uk": {
+    "src": "assets/uk-checkmate-bomber.jpg?v=3",
+    "name": "Checkmate Bomber — United Kingdom (UK)",
+    "desc": "Full-length sleeves in stylized Union Jack panels, edged in gold, from the shoulder seam to the cuff.",
+    "alt": "Checkmate Bomber — United Kingdom, front and back",
+    "logo": "assets/uk-checkmate-logo.png?v=3",
+    "logoAlt": "Checkmate logo — United Kingdom"
+  },
+  "ht": {
+    "src": "assets/ht-checkmate-bomber.jpg?v=3",
+    "name": "Checkmate Bomber — Haiti (HTI)",
+    "desc": "Full-length sleeves in a horizontal Haitian-flag split — blue above, red below — with a centered flag band at the midpoint, edged in gold.",
+    "alt": "Checkmate Bomber — Haiti, front and back",
+    "logo": "assets/ht-checkmate-logo.png?v=3",
+    "logoAlt": "Checkmate logo — Haiti"
+  },
+  "jm": {
+    "src": "assets/jm-checkmate-bomber.jpg?v=3",
+    "name": "Checkmate Bomber — Jamaica (JAM)",
+    "desc": "Full-length sleeves in tiled Jamaican-flag panels — a gold saltire dividing green and black triangles — edged in gold, from the shoulder seam to the cuff.",
+    "alt": "Checkmate Bomber — Jamaica, front and back",
+    "logo": "assets/jm-checkmate-logo.png?v=3",
+    "logoAlt": "Checkmate logo — Jamaica"
+  }
+};
+    const select = document.getElementById("country");
+    const img = document.getElementById("product-image");
+    const name = document.getElementById("product-name");
+    const desc = document.getElementById("product-desc");
+    const logo = document.getElementById("brand-logo");
+    Object.values(PRODUCTS).forEach((p) => { const i = new Image(); i.src = p.logo; });
+    function show(key) {
+      const p = PRODUCTS[key] || PRODUCTS.us;
+      if (!PRODUCTS[key]) select.value = "us";
+      else select.value = key;
+      img.src = p.src;
+      img.alt = p.alt;
+      logo.src = p.logo;
+      logo.alt = p.logoAlt;
+      name.textContent = p.name;
+      desc.textContent = p.desc;
+      document.title = "The King Effect — " + p.name;
+    }
+    select.addEventListener("change", () => {
+      const key = select.value;
+      show(key);
+      const url = new URL(location.href);
+      url.searchParams.set("country", key);
+      history.replaceState(null, "", url);
+    });
+    const q = new URLSearchParams(location.search).get("country");
+    if (q && PRODUCTS[q]) show(q);
+  </script>
+</body>
+</html>
