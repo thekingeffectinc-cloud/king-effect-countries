@@ -4,15 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The King Effect</title>
-  <link rel="preload" as="image" href="assets/us-checkmate-logo.png?v=5">
-  <link rel="preload" as="image" href="assets/uk-checkmate-logo.png?v=5">
-  <link rel="preload" as="image" href="assets/ht-checkmate-logo.png?v=5">
-  <link rel="preload" as="image" href="assets/jm-checkmate-logo.png?v=5">
+  <link rel="preload" as="image" href="assets/us-checkmate-logo.png?v=6">
+  <link rel="preload" as="image" href="assets/uk-checkmate-logo.png?v=6">
+  <link rel="preload" as="image" href="assets/ht-checkmate-logo.png?v=6">
+  <link rel="preload" as="image" href="assets/jm-checkmate-logo.png?v=6">
+  <link rel="preload" as="image" href="assets/flags/us.svg?v=6">
+  <link rel="preload" as="image" href="assets/flags/uk.svg?v=6">
+  <link rel="preload" as="image" href="assets/flags/ht.svg?v=6">
+  <link rel="preload" as="image" href="assets/flags/jm.svg?v=6">
   <style>
 
 @font-face {
   font-family: "Cinzel";
-  src: url("assets/Cinzel-subset.ttf?v=5") format("truetype");
+  src: url("assets/Cinzel-subset.ttf?v=6") format("truetype");
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;
@@ -113,6 +117,41 @@ header {
   width: 3.2rem;
   height: 2px;
   background: var(--gold);
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.country-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+.country-mark[hidden] { display: none !important; }
+.country-mark svg {
+  display: block;
+  height: auto;
+  width: auto;
+  max-height: 52px;
+  max-width: 100px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.country-name {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(0.68rem, 1.5vw, 0.95rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1.25;
+  max-width: 9.5rem;
 }
 .chooser {
   display: flex;
@@ -259,6 +298,9 @@ footer {
   .logo-row { --n: 8; }
   .logo-row .hide-mid, .logo-row .hide-sm { display: none; }
   .brand-logo { height: 40px; }
+
+  .country-mark svg { max-height: 40px; max-width: 80px; }
+  .country-name { font-size: 0.68rem; letter-spacing: 0.08em; max-width: 7.2rem; }
   .page { padding: 1.1rem 0.9rem 2rem; }
   header { margin-bottom: 1.2rem; align-items: stretch; }
   .chooser, .chooser select { width: 100%; }
@@ -270,14 +312,28 @@ footer {
   </style>
 </head>
 <body>
-  <img class="world-map gold" src="assets/world-map.svg?v=5" alt="" aria-hidden="true">
+  <img class="world-map gold" src="assets/world-map.svg?v=6" alt="" aria-hidden="true">
   <div class="vignette shop" aria-hidden="true"></div>
   <div class="page">
     <header>
-      <a class="brand" href="index.html">
-        <img class="brand-logo" id="brand-logo" src="assets/us-checkmate-logo.png?v=5" alt="Checkmate logo — United States" width="56" height="58">
-        <h1 class="wordmark">The King Effect<span></span></h1>
-      </a>
+      <div class="brand-cluster">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" id="brand-logo" src="assets/us-checkmate-logo.png?v=6" alt="Checkmate logo — United States" width="56" height="58">
+          <h1 class="wordmark">The King Effect<span></span></h1>
+        </a>
+        <div class="country-mark" id="country-mark" hidden>
+          <svg id="country-mark-svg" viewBox="0 0 98 56" width="98" height="56" overflow="visible" aria-hidden="true">
+            <defs>
+              <clipPath id="country-clip">
+                <path id="country-clip-path" d=""></path>
+              </clipPath>
+            </defs>
+            <image id="country-flag" href="" x="0" y="0" width="98" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#country-clip)"></image>
+            <path id="country-outline" d="" fill="none" stroke="#BE9906" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"></path>
+          </svg>
+          <span class="country-name" id="country-name"></span>
+        </div>
+      </div>
       <div class="chooser">
         <label for="country">Choose your country</label>
         <select id="country">
@@ -290,7 +346,7 @@ footer {
     </header>
     <main>
       <article class="card" id="product">
-        <img id="product-image" src="assets/us-checkmate-bomber.jpg?v=5" alt="Checkmate Bomber — United States, front and back">
+        <img id="product-image" src="assets/us-checkmate-bomber.jpg?v=6" alt="Checkmate Bomber — United States, front and back">
         <div class="card-body">
           <div>
             <h2 id="product-name">Checkmate Bomber — United States (USA)</h2>
@@ -302,41 +358,67 @@ footer {
     </main>
     <footer>World map: Natural Earth 110m land, public domain. Projection: Miller cylindrical.</footer>
   </div>
+  <script src="assets/country-marks.js?v=6"></script>
   <script>
     const PRODUCTS = {
   "us": {
-    "src": "assets/us-checkmate-bomber.jpg?v=5",
+    "src": "assets/us-checkmate-bomber.jpg?v=6",
     "name": "Checkmate Bomber — United States (USA)",
     "desc": "Full-length sleeves in a stylized United States flag, edged in gold, from the shoulder seam to the cuff.",
     "alt": "Checkmate Bomber — United States, front and back",
-    "logo": "assets/us-checkmate-logo.png?v=5",
+    "logo": "assets/us-checkmate-logo.png?v=6",
     "logoAlt": "Checkmate logo — United States"
   },
   "uk": {
-    "src": "assets/uk-checkmate-bomber.jpg?v=5",
+    "src": "assets/uk-checkmate-bomber.jpg?v=6",
     "name": "Checkmate Bomber — United Kingdom (UK)",
     "desc": "Full-length sleeves in stylized Union Jack panels, edged in gold, from the shoulder seam to the cuff.",
     "alt": "Checkmate Bomber — United Kingdom, front and back",
-    "logo": "assets/uk-checkmate-logo.png?v=5",
+    "logo": "assets/uk-checkmate-logo.png?v=6",
     "logoAlt": "Checkmate logo — United Kingdom"
   },
   "ht": {
-    "src": "assets/ht-checkmate-bomber.jpg?v=5",
+    "src": "assets/ht-checkmate-bomber.jpg?v=6",
     "name": "Checkmate Bomber — Haiti (HTI)",
     "desc": "Full-length sleeves in a horizontal Haitian-flag split — blue above, red below — with a centered flag band at the midpoint, edged in gold.",
     "alt": "Checkmate Bomber — Haiti, front and back",
-    "logo": "assets/ht-checkmate-logo.png?v=5",
+    "logo": "assets/ht-checkmate-logo.png?v=6",
     "logoAlt": "Checkmate logo — Haiti"
   },
   "jm": {
-    "src": "assets/jm-checkmate-bomber.jpg?v=5",
+    "src": "assets/jm-checkmate-bomber.jpg?v=6",
     "name": "Checkmate Bomber — Jamaica (JAM)",
     "desc": "Full-length sleeves in tiled Jamaican-flag panels — a gold saltire dividing green and black triangles — edged in gold, from the shoulder seam to the cuff.",
     "alt": "Checkmate Bomber — Jamaica, front and back",
-    "logo": "assets/jm-checkmate-logo.png?v=5",
+    "logo": "assets/jm-checkmate-logo.png?v=6",
     "logoAlt": "Checkmate logo — Jamaica"
   }
 };
+
+    function updateCountryMark(key) {
+      const marks = window.KING_COUNTRY_MARKS || {};
+      const wrap = document.getElementById("country-mark");
+      if (!wrap) return;
+      const data = marks[key];
+      if (!data) { wrap.hidden = true; return; }
+      const svg = document.getElementById("country-mark-svg");
+      const clip = document.getElementById("country-clip-path");
+      const outline = document.getElementById("country-outline");
+      const flag = document.getElementById("country-flag");
+      const label = document.getElementById("country-name");
+      const parts = data.viewBox.trim().split(/\s+/);
+      const vw = parts[2], vh = parts[3];
+      svg.setAttribute("viewBox", data.viewBox);
+      svg.setAttribute("width", vw);
+      svg.setAttribute("height", vh);
+      clip.setAttribute("d", data.path);
+      outline.setAttribute("d", data.path);
+      flag.setAttribute("href", data.flag);
+      flag.setAttribute("width", vw);
+      flag.setAttribute("height", vh);
+      label.textContent = data.name;
+      wrap.hidden = false;
+    }
     const select = document.getElementById("country");
     const img = document.getElementById("product-image");
     const name = document.getElementById("product-name");
@@ -354,6 +436,7 @@ footer {
       name.textContent = p.name;
       desc.textContent = p.desc;
       document.title = "The King Effect — " + p.name;
+      updateCountryMark(key);
     }
     select.addEventListener("change", () => {
       const key = select.value;
@@ -363,7 +446,7 @@ footer {
       history.replaceState(null, "", url);
     });
     const q = new URLSearchParams(location.search).get("country");
-    if (q && PRODUCTS[q]) show(q);
+    show(q && PRODUCTS[q] ? q : (select.value || "us"));
   </script>
 </body>
 </html>

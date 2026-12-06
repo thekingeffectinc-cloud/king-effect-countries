@@ -1,0 +1,10 @@
+Country silhouettes: Natural Earth 1:50m Cultural admin-0 countries, public domain.
+https://www.naturalearthdata.com/
+United States: contiguous 48 states only (largest mainland polygon). Alaska and Hawaii
+are omitted so the shape stays readable at header size (~52px tall).
+United Kingdom: Great Britain and Northern Ireland (distant islands such as Shetland omitted).
+France: metropolitan mainland and Corsica; overseas departments omitted. Data is ready
+for the header mark but France is not added as a shop drop-down option.
+Flags: flag-icons 7.5.0 (lipis/flag-icons), MIT License, 4x3 SVGs stored in assets/flags/.
+https://github.com/lipis/flag-icons
+Outlines were simplified for header size and projected with local equirectangular scaling.
