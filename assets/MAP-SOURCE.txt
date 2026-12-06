@@ -1,0 +1,5 @@
+World map source: Natural Earth 1:110m Physical Land, public domain.
+https://www.naturalearthdata.com/
+Data file used: ne_110m_land.geojson from the Natural Earth vector collection.
+Rendered locally as a gold dotted-and-outlined map in a Miller cylindrical projection.
+No remote map tiles or hotlinks are used.
