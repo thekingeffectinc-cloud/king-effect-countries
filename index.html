@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The King Effect</title>
+  <link rel="preload" as="image" href="assets/us-checkmate-logo.png">
+  <link rel="preload" as="image" href="assets/uk-checkmate-logo.png">
+  <link rel="preload" as="image" href="assets/ht-checkmate-logo.png">
+  <link rel="preload" as="image" href="assets/jm-checkmate-logo.png">
   
   <style>
 @font-face {
@@ -214,7 +218,7 @@ footer {
   <div class="page">
     <header>
       <div class="brand">
-        <img class="brand-logo" src="assets/us-checkmate-logo.png" alt="" width="56" height="58">
+        <img class="brand-logo" id="brand-logo" src="assets/us-checkmate-logo.png" alt="Checkmate logo — United States" width="56" height="58">
         <h1 class="wordmark">The King Effect<span></span></h1>
       </div>
       <div class="chooser">
@@ -247,37 +251,49 @@ footer {
     "src": "assets/us-checkmate-bomber.jpg",
     "name": "Checkmate Bomber — United States (USA)",
     "desc": "Full-length sleeves in a stylized United States flag, edged in gold, from the shoulder seam to the cuff.",
-    "alt": "Checkmate Bomber — United States, front and back"
+    "alt": "Checkmate Bomber — United States, front and back",
+    "logo": "assets/us-checkmate-logo.png",
+    "logoAlt": "Checkmate logo — United States"
   },
   "uk": {
     "src": "assets/uk-checkmate-bomber.jpg",
     "name": "Checkmate Bomber — United Kingdom (UK)",
     "desc": "Full-length sleeves in stylized Union Jack panels, edged in gold, from the shoulder seam to the cuff.",
-    "alt": "Checkmate Bomber — United Kingdom, front and back"
+    "alt": "Checkmate Bomber — United Kingdom, front and back",
+    "logo": "assets/uk-checkmate-logo.png",
+    "logoAlt": "Checkmate logo — United Kingdom"
   },
   "ht": {
     "src": "assets/ht-checkmate-bomber.jpg",
     "name": "Checkmate Bomber — Haiti (HTI)",
     "desc": "Full-length sleeves in a horizontal Haitian-flag split — blue above, red below — with a centered flag band at the midpoint, edged in gold.",
-    "alt": "Checkmate Bomber — Haiti, front and back"
+    "alt": "Checkmate Bomber — Haiti, front and back",
+    "logo": "assets/ht-checkmate-logo.png",
+    "logoAlt": "Checkmate logo — Haiti"
   },
   "jm": {
     "src": "assets/jm-checkmate-bomber.jpg",
     "name": "Checkmate Bomber — Jamaica (JAM)",
     "desc": "Full-length sleeves in tiled Jamaican-flag panels — a gold saltire dividing green and black triangles — edged in gold, from the shoulder seam to the cuff.",
-    "alt": "Checkmate Bomber — Jamaica, front and back"
+    "alt": "Checkmate Bomber — Jamaica, front and back",
+    "logo": "assets/jm-checkmate-logo.png",
+    "logoAlt": "Checkmate logo — Jamaica"
   }
 };
     const select = document.getElementById("country");
     const img = document.getElementById("product-image");
     const name = document.getElementById("product-name");
     const desc = document.getElementById("product-desc");
+    const logo = document.getElementById("brand-logo");
+    Object.values(PRODUCTS).forEach((p) => { const i = new Image(); i.src = p.logo; });
     function show(key) {
       const p = PRODUCTS[key] || PRODUCTS.us;
       if (!PRODUCTS[key]) select.value = "us";
       else select.value = key;
       img.src = p.src;
       img.alt = p.alt;
+      logo.src = p.logo;
+      logo.alt = p.logoAlt;
       name.textContent = p.name;
       desc.textContent = p.desc;
       document.title = "The King Effect — " + p.name;
