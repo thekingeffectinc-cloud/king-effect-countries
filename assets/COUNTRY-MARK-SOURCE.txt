@@ -3,8 +3,11 @@ https://www.naturalearthdata.com/
 United States: contiguous 48 states only (largest mainland polygon). Alaska and Hawaii
 are omitted so the shape stays readable at header size (~52px tall).
 United Kingdom: Great Britain and Northern Ireland (distant islands such as Shetland omitted).
-France: metropolitan mainland and Corsica; overseas departments omitted. Data is ready
-for the header mark but France is not added as a shop drop-down option.
-Flags: flag-icons 7.5.0 (lipis/flag-icons), MIT License, 4x3 SVGs stored in assets/flags/.
+France: metropolitan mainland and Corsica; overseas departments omitted.
+Barbados: the single island polygon (Natural Earth 1:50m draws it with only 8 vertices).
+Italy: mainland, Sicily and Sardinia (smaller islands omitted).
+Colombia: mainland only (San Andres, Providencia and Malpelo omitted).
+Flags: flag-icons 7.5.0 (lipis/flag-icons), MIT License, 4x3 SVGs stored in assets/flags/
+(us, uk, ht, jm, fr, bb, it, co; bb.svg, it.svg and co.svg fetched from the flag-icons 7.5.0 release).
 https://github.com/lipis/flag-icons
 Outlines were simplified for header size and projected with local equirectangular scaling.
